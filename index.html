@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boeing 777-300ER explorer</title>
+<meta name="claude:search" content="An interactive 3D Boeing 777-300ER that comes apart. Rotate it, explode it into sections, cut it in half or use X-ray, click any part for plain and in-depth explanations, move the flight controls, run a GE90 engine, trace six aircraft systems, sit in a detailed flight deck, switch between a coastal airport and flight past mountains and sea, by day, golden hour or night, hold a photo view, and follow a 20-stop guided tour. An aircraft cutaway and anatomy explorer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<header>
+  <h1>777-300ER</h1>
+  <nav id="tabs" aria-label="Views">
+    <button data-mode="explore">Explore</button><button data-mode="controls">Controls</button><button data-mode="engine">Engine</button><button data-mode="systems">Systems</button><button data-mode="deck">Flight deck</button><button data-mode="tour">Tour</button>
+  </nav>
+</header>
+<main>
+  <section id="stage" aria-label="3D model">
+    <canvas id="view" tabindex="0" aria-label="3D model of a Boeing 777-300ER. Drag to rotate, scroll to zoom, click a part to learn about it."></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="tip" role="status" hidden></div>
+    <div id="tools">
+      <span class="seg" role="group" aria-label="Where the aircraft is"><button id="btn-ground">Ground</button><button id="btn-sky">Sky</button></span>
+      <button id="btn-look" aria-expanded="false" aria-controls="look">Look</button>
+      <button id="btn-home">Reset view</button>
+      <button id="btn-photo">Photo view</button>
+      <button id="btn-full">Full screen</button>
+    </div>
+    <div id="look" hidden>
+      <h2>Time of day</h2><div id="scenes" class="chips"></div>
+      <h2>Paint</h2><div id="paints" class="chips"></div>
+      <h2>Camera</h2><div id="cams" class="chips"></div>
+      <h2>Lights</h2><div class="chips"><button id="btn-lights" aria-pressed="false">Exterior lights</button></div>
+    </div>
+    <div id="shot" hidden><output></output><button id="btn-photo-end">Back to the explorer</button></div>
+    <div id="dock"></div>
+    <div id="load"><p>Building the aircraft</p><progress id="bar" max="100" value="4"></progress></div>
+  </section>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
